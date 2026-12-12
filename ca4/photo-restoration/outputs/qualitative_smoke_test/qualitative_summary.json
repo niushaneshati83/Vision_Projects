@@ -1,0 +1,52 @@
+{
+    "checkpoint_path": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\checkpoints_base16\\best_model.pt",
+    "checkpoint_epoch": 5,
+    "base_channels": 16,
+    "device": "cpu",
+    "image_size": 256,
+    "number_of_displayed_samples": 1,
+    "selection_method": "mixed",
+    "seed": 42,
+    "metrics_csv": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\evaluation\\per_image_metrics.csv",
+    "smoke_test": true,
+    "selected_test_indices": [
+        275
+    ],
+    "output_file_paths": {
+        "restoration_grid": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative_smoke_test\\restoration_grid.png",
+        "individual_samples": [
+            "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative_smoke_test\\sample_001.png"
+        ],
+        "selected_samples_csv": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative_smoke_test\\selected_samples.csv",
+        "qualitative_summary_json": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative_smoke_test\\qualitative_summary.json"
+    },
+    "selected_samples": [
+        {
+            "display_order": 1,
+            "sample_index": 275,
+            "selection_reason": "high_restored_psnr",
+            "metrics": {
+                "baseline_psnr": 10.670308,
+                "restored_psnr": 28.35047,
+                "psnr_improvement": 17.680162000000003,
+                "baseline_ssim": 0.90632719,
+                "restored_ssim": 0.94926232,
+                "ssim_improvement": 0.042935130000000044
+            },
+            "value_ranges": {
+                "damaged": [
+                    0.125490203499794,
+                    0.6784313917160034
+                ],
+                "target": [
+                    0.1921568661928177,
+                    0.9921568632125854
+                ],
+                "restored": [
+                    0.15993276238441467,
+                    0.9593831300735474
+                ]
+            }
+        }
+    ]
+}

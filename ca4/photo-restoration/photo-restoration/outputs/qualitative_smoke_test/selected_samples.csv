@@ -1,0 +1,2 @@
+display_order,sample_index,selection_reason,baseline_psnr,restored_psnr,psnr_improvement,baseline_ssim,restored_ssim,ssim_improvement,damaged_min,damaged_max,target_min,target_max,restored_min,restored_max
+1,275,high_restored_psnr,10.670308,28.350470,17.680162,0.90632719,0.94926232,0.04293513,0.125490,0.678431,0.192157,0.992157,0.159933,0.959383

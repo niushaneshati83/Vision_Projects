@@ -1,0 +1,168 @@
+{
+    "checkpoint_path": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\checkpoints_base16\\best_model.pt",
+    "checkpoint_epoch": 5,
+    "base_channels": 16,
+    "device": "cpu",
+    "image_size": 256,
+    "number_of_displayed_samples": 5,
+    "selection_method": "mixed",
+    "seed": 42,
+    "metrics_csv": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\evaluation\\per_image_metrics.csv",
+    "smoke_test": false,
+    "selected_test_indices": [
+        275,
+        463,
+        488,
+        164,
+        383
+    ],
+    "output_file_paths": {
+        "restoration_grid": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\restoration_grid.png",
+        "individual_samples": [
+            "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\sample_001.png",
+            "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\sample_002.png",
+            "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\sample_003.png",
+            "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\sample_004.png",
+            "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\sample_005.png"
+        ],
+        "selected_samples_csv": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\selected_samples.csv",
+        "qualitative_summary_json": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\qualitative\\qualitative_summary.json"
+    },
+    "selected_samples": [
+        {
+            "display_order": 1,
+            "sample_index": 275,
+            "selection_reason": "high_restored_psnr",
+            "metrics": {
+                "baseline_psnr": 10.670308,
+                "restored_psnr": 28.35047,
+                "psnr_improvement": 17.680162000000003,
+                "baseline_ssim": 0.90632719,
+                "restored_ssim": 0.94926232,
+                "ssim_improvement": 0.042935130000000044
+            },
+            "value_ranges": {
+                "damaged": [
+                    0.125490203499794,
+                    0.6784313917160034
+                ],
+                "target": [
+                    0.1921568661928177,
+                    0.9921568632125854
+                ],
+                "restored": [
+                    0.15993276238441467,
+                    0.9593831300735474
+                ]
+            }
+        },
+        {
+            "display_order": 2,
+            "sample_index": 463,
+            "selection_reason": "low_restored_psnr",
+            "metrics": {
+                "baseline_psnr": 6.937117,
+                "restored_psnr": 7.063933,
+                "psnr_improvement": 0.12681599999999982,
+                "baseline_ssim": 0.41787753,
+                "restored_ssim": 0.40076599,
+                "ssim_improvement": -0.01711153999999998
+            },
+            "value_ranges": {
+                "damaged": [
+                    0.05098039284348488,
+                    0.8039215803146362
+                ],
+                "target": [
+                    0.0,
+                    1.0
+                ],
+                "restored": [
+                    0.06669101119041443,
+                    0.8121678233146667
+                ]
+            }
+        },
+        {
+            "display_order": 3,
+            "sample_index": 488,
+            "selection_reason": "least_psnr_improvement",
+            "metrics": {
+                "baseline_psnr": 100.0,
+                "restored_psnr": 18.705725,
+                "psnr_improvement": -81.294275,
+                "baseline_ssim": 1.0,
+                "restored_ssim": 0.80366802,
+                "ssim_improvement": -0.19633197999999996
+            },
+            "value_ranges": {
+                "damaged": [
+                    0.0,
+                    1.0
+                ],
+                "target": [
+                    0.0,
+                    1.0
+                ],
+                "restored": [
+                    0.00812264159321785,
+                    0.9812068343162537
+                ]
+            }
+        },
+        {
+            "display_order": 4,
+            "sample_index": 164,
+            "selection_reason": "random",
+            "metrics": {
+                "baseline_psnr": 22.403282,
+                "restored_psnr": 20.634155,
+                "psnr_improvement": -1.769127000000001,
+                "baseline_ssim": 0.86160517,
+                "restored_ssim": 0.85860777,
+                "ssim_improvement": -0.002997400000000039
+            },
+            "value_ranges": {
+                "damaged": [
+                    0.0,
+                    0.8509804010391235
+                ],
+                "target": [
+                    0.019607843831181526,
+                    0.9254902005195618
+                ],
+                "restored": [
+                    0.004942797590047121,
+                    0.891277551651001
+                ]
+            }
+        },
+        {
+            "display_order": 5,
+            "sample_index": 383,
+            "selection_reason": "random",
+            "metrics": {
+                "baseline_psnr": 12.338519,
+                "restored_psnr": 22.298454,
+                "psnr_improvement": 9.959935,
+                "baseline_ssim": 0.8598668,
+                "restored_ssim": 0.88227004,
+                "ssim_improvement": 0.022403239999999935
+            },
+            "value_ranges": {
+                "damaged": [
+                    0.03921568766236305,
+                    0.6666666865348816
+                ],
+                "target": [
+                    0.03921568766236305,
+                    0.9843137264251709
+                ],
+                "restored": [
+                    0.09154178202152252,
+                    0.9513046145439148
+                ]
+            }
+        }
+    ]
+}

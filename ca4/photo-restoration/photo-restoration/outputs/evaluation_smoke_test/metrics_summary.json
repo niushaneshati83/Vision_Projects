@@ -1,0 +1,94 @@
+{
+    "checkpoint_path": "C:\\Users\\Asus\\Desktop\\vision_ca4\\photo-restoration\\outputs\\checkpoints_base16\\best_model.pt",
+    "checkpoint_epoch": 5,
+    "base_channels": 16,
+    "image_size": 256,
+    "batch_size": 8,
+    "device": "cpu",
+    "seed": 42,
+    "smoke_test": true,
+    "max_test_batches": 2,
+    "data_range": [
+        0.0,
+        1.0
+    ],
+    "total_evaluation_time_seconds": 2.3269781999997576,
+    "number_of_test_samples": 16,
+    "num_test_samples": 16,
+    "baseline_metrics": {
+        "psnr": {
+            "mean": 16.213364362716675,
+            "std": 3.754041129861471,
+            "min": 10.432804107666016,
+            "max": 24.685508728027344,
+            "median": 15.315999031066895
+        },
+        "ssim": {
+            "mean": 0.7754077762365341,
+            "std": 0.12325648401629195,
+            "min": 0.526879608631134,
+            "max": 0.954243004322052,
+            "median": 0.8029962182044983
+        },
+        "mse": {
+            "mean": 0.03254048537928611,
+            "std": 0.023545471531108406,
+            "min": 0.003399766981601715,
+            "max": 0.09051481634378433,
+            "median": 0.02346334606409073
+        },
+        "mae": {
+            "mean": 0.14386376040056348,
+            "std": 0.06512882430480524,
+            "min": 0.04394856095314026,
+            "max": 0.28296658396720886,
+            "median": 0.11809932440519333
+        }
+    },
+    "restored_metrics": {
+        "psnr": {
+            "mean": 20.39682137966156,
+            "std": 4.052680394101885,
+            "min": 10.183316230773926,
+            "max": 26.499177932739258,
+            "median": 20.887300491333008
+        },
+        "ssim": {
+            "mean": 0.7907246984541416,
+            "std": 0.10467131465441053,
+            "min": 0.5318396091461182,
+            "max": 0.919567346572876,
+            "median": 0.8025515079498291
+        },
+        "mse": {
+            "mean": 0.01588789797096979,
+            "std": 0.022734739944479207,
+            "min": 0.0022391441743820906,
+            "max": 0.09586682170629501,
+            "median": 0.007761218119412661
+        },
+        "mae": {
+            "mean": 0.08322890638373792,
+            "std": 0.05479665400005064,
+            "min": 0.03192175179719925,
+            "max": 0.2603389322757721,
+            "median": 0.06891399621963501
+        }
+    },
+    "improvements": {
+        "psnr_improvement": 4.183457016944885,
+        "ssim_improvement": 0.015316922217607498,
+        "mse_reduction": 0.01665258740831632,
+        "mae_reduction": 0.06063485401682556,
+        "mse_reduction_percent": 51.17498160896103,
+        "mae_reduction_percent": 42.14741353068932
+    },
+    "psnr_threshold_status": "PASSED",
+    "ssim_threshold_status": "PASSED",
+    "thresholds": {
+        "psnr_threshold_db": 20.0,
+        "ssim_threshold": 0.65,
+        "psnr_passed": true,
+        "ssim_passed": true
+    }
+}

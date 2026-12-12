@@ -1,0 +1,9 @@
+torch
+torchvision
+datasets
+hf_xet
+Pillow
+matplotlib
+numpy
+pytest
+tqdm
