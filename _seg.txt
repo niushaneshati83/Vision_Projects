@@ -1,0 +1,145 @@
+import random
+import string
+import os
+import shutil
+from PIL import Image, ImageDraw, ImageFont
+from IPython.display import display
+
+def reset_hw2_pipeline():
+    """پاک کردن خروجی‌های runهای قبلی تا کپچا/نویز/سگمنت انباشته نشود. Mapset دست نمی‌خورد."""
+    out_dirs = [
+        "captchas",
+        "noisy_captchas",
+        "denoised_captchas",
+        "filtered_captchas",
+        "sharpened_captchas",
+        "deblurred_captchas",
+        "otsu_threshold_captchas",
+        "segmented_chars",
+        "segmented_chars_64",
+    ]
+    for d in out_dirs:
+        if os.path.isdir(d):
+            shutil.rmtree(d)
+        os.makedirs(d, exist_ok=True)
+    for f in ("character_match_results.csv", "captcha_final_results.csv"):
+        if os.path.isfile(f):
+            os.remove(f)
+    print("Pipeline folders reset (Mapset untouched).")
+
+
+# هر بار قبل از ساخت batch جدید: قبلی‌ها را پاک کن تا مثلاً ۲۰تا نشود ۸۰ تا
+reset_hw2_pipeline()
+
+# طبق تمرین: حروف کوچک انگلیسی + ارقام (کتابخانه Pillow)
+os.makedirs("captchas", exist_ok=True)
+
+characters = string.ascii_lowercase + string.digits
+
+def generate_text(length=4):
+    return ''.join(random.choices(characters, k=length))
+
+FONT_SIZE = 40
+# Larger canvas for fontsize 40; bolder glyphs survive median/Otsu better.
+width, height = 168, 56
+
+
+def load_captcha_font(size):
+    candidates = []
+    windir = os.environ.get("WINDIR")
+    if windir:
+        candidates.extend(
+            [
+                os.path.join(windir, "Fonts", "arialbd.ttf"),
+                os.path.join(windir, "Fonts", "arial.ttf"),
+            ]
+        )
+    candidates += ["arial.ttf", "DejaVuSans-Bold.ttf", "DejaVuSans.ttf"]
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+font = load_captcha_font(FONT_SIZE)
+
+
+def build_synthetic_mapset():
+    """Mapset هم‌سبک کپچا: هر حرف در نواری به‌اندازهٔ یک ستون سگمنت؛ فونت مثل خود کپچا."""
+    pad_x = 10
+    col_w = max(28, (width - 2 * pad_x) // 4)
+    strip_h = height
+    os.makedirs("Mapset", exist_ok=True)
+    for fn in os.listdir("Mapset"):
+        if fn.lower().endswith(".png"):
+            fp = os.path.join("Mapset", fn)
+            try:
+                os.remove(fp)
+            except OSError:
+                pass
+
+    atlas = string.ascii_lowercase + string.digits
+    for ch in atlas:
+        tmpl_font = font
+        for sz in range(FONT_SIZE, 9, -1):
+            test_f = load_captcha_font(sz)
+            probe = Image.new("RGB", (col_w, strip_h), "white")
+            dd = ImageDraw.Draw(probe)
+            bb = dd.textbbox((0, 0), ch, font=test_f)
+            tw = bb[2] - bb[0]
+            th = bb[3] - bb[1]
+            if tw <= col_w - 4 and th <= strip_h - 6:
+                tmpl_font = test_f
+                break
+
+        img = Image.new("RGB", (col_w, strip_h), "white")
+        draw = ImageDraw.Draw(img)
+        draw.text(
+            (col_w // 2, strip_h // 2),
+            ch,
+            font=tmpl_font,
+            fill="black",
+            anchor="mm",
+        )
+        img.save(os.path.join("Mapset", f"{ch}.png"))
+
+    print(
+        "Synthetic Mapset:",
+        len(atlas),
+        "PNG files;",
+        "strip size",
+        f"{col_w}x{strip_h}",
+        "(aligned with segmentation columns)",
+    )
+
+
+build_synthetic_mapset()
+
+labels = []
+
+# نام فایل: شمارنده + لیبل واقعی؛ روی Windows تداخل اندازه حروف ندارد
+for i in range(20):
+    text = generate_text(length=4)
+    fname = f"{i:02d}_{text}.png"
+    labels.append((fname, text))
+
+    img = Image.new("RGB", (width, height), color="white")
+    draw = ImageDraw.Draw(img)
+    draw.text(
+        (width // 2, height // 2),
+        text,
+        font=font,
+        fill="black",
+        anchor="mm",
+    )
+    img.save(os.path.join("captchas", fname))
+
+files = sorted(f for f in os.listdir("captchas") if f.endswith(".png"))
+
+for j in range(min(3, len(files))):
+    display(Image.open(os.path.join("captchas", files[j])))
+
+print("Saved files (with true labels):", labels)
+
